@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denúncia Registrada - Delegacia Virtual</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="flow-container">
+            <div class="flow-header">
+                <h2>Denúncia Registrada com Sucesso!</h2>
+            </div>
+            
+            <div class="flow-content">
+                <div class="success-message">
+                    <div class="icon">✅</div>
+                    <h2>Denúncia Registrada!</h2>
+                    <p>Sua denúncia foi registrada com sucesso e será analisada pelas autoridades competentes.</p>
+                    
+                    <div class="protocol-number" id="protocolo"></div>
+                    
+                    <p style="margin-top: 30px; color: #666;">
+                        <strong>Importante:</strong> Guarde este número de protocolo para acompanhar o andamento da sua denúncia.
+                    </p>
+                    
+                    <div class="summary-section" style="margin-top: 30px; text-align: left;">
+                        <h3>Resumo da Denúncia</h3>
+                        <div id="resumo-denuncia"></div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <a href="index.html" class="btn btn-next">Nova Denúncia</a>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-prev" onclick="window.print()">🖨️ Imprimir Comprovante</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Recupera o protocolo e os dados da denúncia
+        const protocolo = localStorage.getItem('ultimo_protocolo');
+        const dados = JSON.parse(localStorage.getItem('denuncia_' + protocolo) || '{}');
+        
+        // Exibe o protocolo
+        document.getElementById('protocolo').textContent = 'Protocolo: ' + (protocolo || 'N/A');
+        
+        // Exibe o resumo
+        let resumoHTML = '';
+        for (const [key, value] of Object.entries(dados)) {
+            if (value) {
+                resumoHTML += `
+                    <div class="summary-item">
+                        <div class="summary-label">${key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</div>
+                        <div class="summary-value">${value}</div>
+                    </div>
+                `;
+            }
+        }
+        document.getElementById('resumo-denuncia').innerHTML = resumoHTML || '<p>Nenhum dado disponível.</p>';
+    </script>
+</body>
+</html>

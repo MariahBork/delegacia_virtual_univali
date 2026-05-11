@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ameaça, Calúnia, Injúria ou Difamação</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="flow-container">
+            <div class="flow-header">
+                <h2>Ameaça, Calúnia, Injúria ou Difamação</h2>
+            </div>
+            
+            <div class="flow-steps">
+                <div class="step active">1. Tipo de Ocorrência</div>
+                <div class="step">2. Data e Hora</div>
+                <div class="step">3. Dados do Autor</div>
+                <div class="step">4. Relato</div>
+            </div>
+            
+            <div class="flow-content">
+                <div class="form-group">
+                    <label>Selecione o tipo de ocorrência *</label>
+                    <select id="tipo-ocorrencia">
+                        <option value="">Selecione...</option>
+                        <option value="Ameaça">AMEAÇA</option>
+                        <option value="Calúnia">CALÚNIA</option>
+                        <option value="Injúria">INJÚRIA</option>
+                        <option value="Difamação">DIFAMAÇÃO</option>
+                    </select>
+                    <p style="color: #666; margin-top: 10px;">Registro destinado a Ameaça, Calúnia, Injúria ou Difamação.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Data da Ocorrência *</label>
+                    <input type="date" id="data-ocorrencia">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="data-aproximada">
+                        <label>Data aproximada</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Hora da Ocorrência *</label>
+                    <input type="time" id="hora-ocorrencia">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="hora-aproximada">
+                        <label>Hora aproximada</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Local da Ocorrência *</label>
+                    <input type="text" id="local-ocorrencia" placeholder="Endereço onde ocorreu o fato">
+                </div>
+
+                <div class="form-group">
+                    <label>Nome do Autor *</label>
+                    <input type="text" id="nome-autor" placeholder="Nome completo do autor">
+                </div>
+
+                <div class="form-group">
+                    <label>Apelido/Conhecido por</label>
+                    <input type="text" id="apelido-autor" placeholder="Como é conhecido">
+                </div>
+
+                <div class="form-group">
+                    <label>Endereço do Autor</label>
+                    <input type="text" id="endereco-autor" placeholder="Endereço completo do autor">
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone do Autor</label>
+                    <input type="text" id="telefone-autor" placeholder="(00) 00000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label>Nome da Vítima *</label>
+                    <input type="text" id="nome-vitima" placeholder="Seu nome completo">
+                </div>
+
+                <div class="form-group">
+                    <label>CPF da Vítima</label>
+                    <input type="text" id="cpf-vitima" placeholder="000.000.000-00">
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone da Vítima</label>
+                    <input type="text" id="telefone-vitima" placeholder="(00) 00000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label>Há testemunhas?</label>
+                    <select id="testemunhas">
+                        <option value="">Selecione...</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome das Testemunhas</label>
+                    <input type="text" id="nome-testemunhas" placeholder="Nomes das testemunhas (se houver)">
+                </div>
+
+                <div class="form-group">
+                    <label>Relato Detalhado *</label>
+                    <textarea id="relato-ameaca" rows="8" placeholder="Descreva detalhadamente o que aconteceu..."></textarea>
+                </div>
+            </div>
+            
+            <div class="flow-navigation">
+                <a href="index.html" class="btn btn-prev">Voltar</a>
+                <button class="btn btn-submit" onclick="enviarDenuncia()">Enviar Denúncia</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enviarDenuncia() {
+            const protocolo = 'DEN' + Date.now().toString().slice(-8);
+            
+            const dados = {
+                tipo: document.getElementById('tipo-ocorrencia').value,
+                data: document.getElementById('data-ocorrencia').value,
+                hora: document.getElementById('hora-ocorrencia').value,
+                local: document.getElementById('local-ocorrencia').value,
+                autor: document.getElementById('nome-autor').value,
+                apelido: document.getElementById('apelido-autor').value,
+                enderecoAutor: document.getElementById('endereco-autor').value,
+                telefoneAutor: document.getElementById('telefone-autor').value,
+                vitima: document.getElementById('nome-vitima').value,
+                cpfVitima: document.getElementById('cpf-vitima').value,
+                telefoneVitima: document.getElementById('telefone-vitima').value,
+                testemunhas: document.getElementById('testemunhas').value,
+                nomeTestemunhas: document.getElementById('nome-testemunhas').value,
+                relato: document.getElementById('relato-ameaca').value
+            };
+
+            if (!dados.tipo || !dados.data || !dados.hora || !dados.local || !dados.autor || !dados.vitima || !dados.relato) {
+                alert('Por favor, preencha todos os campos obrigatórios (*).');
+                return;
+            }
+
+            localStorage.setItem('denuncia_' + protocolo, JSON.stringify(dados));
+            localStorage.setItem('ultimo_protocolo', protocolo);
+            window.location.href = 'confirmacao.html';
+        }
+    </script>
+</body>
+</html>

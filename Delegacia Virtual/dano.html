@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dano</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="flow-container">
+            <div class="flow-header">
+                <h2>Dano</h2>
+            </div>
+            
+            <div class="flow-steps">
+                <div class="step active">1. Tipo de Dano</div>
+                <div class="step">2. Data e Local</div>
+                <div class="step">3. Bens Atingidos</div>
+                <div class="step">4. Relato</div>
+            </div>
+            
+            <div class="flow-content">
+                <div class="form-group">
+                    <label>Tipo de Dano *</label>
+                    <select id="tipo-dano">
+                        <option value="">Selecione...</option>
+                        <option value="Enchente">Enchente</option>
+                        <option value="Enxurrada">Enxurrada</option>
+                        <option value="Vendaval">Vendaval</option>
+                        <option value="Maremoto">Maremoto</option>
+                        <option value="Ciclone">Ciclone</option>
+                        <option value="Tornado">Tornado</option>
+                        <option value="Deslizamento de Terra">Deslizamento de Terra</option>
+                        <option value="Tremor de Terra">Tremor de Terra</option>
+                        <option value="Outros Fenômenos Naturais">Outros Fenômenos Naturais</option>
+                    </select>
+                    <p style="color: #666; margin-top: 10px;">Registro de ocorrência de dano provocado por fenômenos naturais.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Data do Evento *</label>
+                    <input type="date" id="data-evento">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="data-aproximada">
+                        <label>Data aproximada</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Hora do Evento *</label>
+                    <input type="time" id="hora-evento">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="hora-aproximada">
+                        <label>Hora aproximada</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Endereço do Local Atingido *</label>
+                    <input type="text" id="endereco-dano" placeholder="Endereço completo do local atingido">
+                </div>
+
+                <div class="form-group">
+                    <label>Nome do Declarante *</label>
+                    <input type="text" id="nome-declarante" placeholder="Nome completo">
+                </div>
+
+                <div class="form-group">
+                    <label>CPF do Declarante *</label>
+                    <input type="text" id="cpf-declarante" placeholder="000.000.000-00">
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone para Contato *</label>
+                    <input type="text" id="telefone-declarante" placeholder="(00) 00000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Imóvel Atingido *</label>
+                    <select id="tipo-imovel">
+                        <option value="">Selecione...</option>
+                        <option value="Residencial">Residencial</option>
+                        <option value="Comercial">Comercial</option>
+                        <option value="Industrial">Industrial</option>
+                        <option value="Rural">Rural</option>
+                        <option value="Público">Público</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Bens Danificados *</label>
+                    <textarea id="bens-danificados" rows="3" placeholder="Liste todos os bens danificados (móveis, eletrodomésticos, veículos, estrutura do imóvel, etc.)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Valor Estimado do Prejuízo (R$) *</label>
+                    <input type="text" id="valor-prejuizo" placeholder="Ex: 25000.00">
+                </div>
+
+                <div class="form-group">
+                    <label>Possui Seguro?</label>
+                    <select id="possui-seguro">
+                        <option value="">Selecione...</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome da Seguradora</label>
+                    <input type="text" id="nome-seguradora" placeholder="Nome da seguradora (se houver)">
+                </div>
+
+                <div class="form-group">
+                    <label>Número da Apólice</label>
+                    <input type="text" id="numero-apolice" placeholder="Número da apólice (se houver)">
+                </div>
+
+                <div class="form-group">
+                    <label>Houve Vítimas?</label>
+                    <select id="houve-vitimas">
+                        <option value="">Selecione...</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Relato Detalhado do Ocorrido *</label>
+                    <textarea id="relato-dano" rows="8" placeholder="Descreva detalhadamente o ocorrido e os danos sofridos..."></textarea>
+                </div>
+            </div>
+            
+            <div class="flow-navigation">
+                <a href="index.html" class="btn btn-prev">Voltar</a>
+                <button class="btn btn-submit" onclick="enviarDenuncia()">Enviar Denúncia</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enviarDenuncia() {
+            const protocolo = 'DEN' + Date.now().toString().slice(-8);
+            
+            const dados = {
+                tipoDano: document.getElementById('tipo-dano').value,
+                data: document.getElementById('data-evento').value,
+                hora: document.getElementById('hora-evento').value,
+                endereco: document.getElementById('endereco-dano').value,
+                declarante: document.getElementById('nome-declarante').value,
+                cpf: document.getElementById('cpf-declarante').value,
+                telefone: document.getElementById('telefone-declarante').value,
+                tipoImovel: document.getElementById('tipo-imovel').value,
+                bens: document.getElementById('bens-danificados').value,
+                valor: document.getElementById('valor-prejuizo').value,
+                seguro: document.getElementById('possui-seguro').value,
+                seguradora: document.getElementById('nome-seguradora').value,
+                apolice: document.getElementById('numero-apolice').value,
+                vitimas: document.getElementById('houve-vitimas').value,
+                relato: document.getElementById('relato-dano').value
+            };
+
+            if (!dados.tipoDano || !dados.data || !dados.hora || !dados.endereco || !dados.declarante || !dados.cpf || !dados.telefone || !dados.tipoImovel || !dados.bens || !dados.valor || !dados.relato) {
+                alert('Por favor, preencha todos os campos obrigatórios (*).');
+                return;
+            }
+
+            localStorage.setItem('denuncia_' + protocolo, JSON.stringify(dados));
+            localStorage.setItem('ultimo_protocolo', protocolo);
+            window.location.href = 'confirmacao.html';
+        }
+    </script>
+</body>
+</html>

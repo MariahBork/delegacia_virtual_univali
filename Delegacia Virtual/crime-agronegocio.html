@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime contra o Agronegócio</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="flow-container">
+            <div class="flow-header">
+                <h2>Crime contra o Agronegócio</h2>
+            </div>
+            
+            <div class="flow-steps">
+                <div class="step active">1. Tipo de Crime</div>
+                <div class="step">2. Data e Local</div>
+                <div class="step">3. Propriedade</div>
+                <div class="step">4. Relato</div>
+            </div>
+            
+            <div class="flow-content">
+                <div class="form-group">
+                    <label>Tipo de Crime *</label>
+                    <select id="tipo-crime">
+                        <option value="">Selecione...</option>
+                        <option value="Furto de Produção">Furto de Produção</option>
+                        <option value="Furto de Insumos">Furto de Insumos</option>
+                        <option value="Furto de Maquinário">Furto de Maquinário</option>
+                        <option value="Invasão de Propriedade">Invasão de Propriedade</option>
+                        <option value="Dano à Produção">Dano à Produção</option>
+                        <option value="Abigeato">Abigeato (Furto de Animais)</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                    <p style="color: #666; margin-top: 10px;">Considera-se crime contra o agronegócio a ocorrência relacionada diretamente à agricultura ou à pecuária.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Data do Fato *</label>
+                    <input type="date" id="data-fato">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="data-aproximada">
+                        <label>Data aproximada</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Hora do Fato *</label>
+                    <input type="time" id="hora-fato">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="hora-aproximada">
+                        <label>Hora aproximada</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Local do Fato *</label>
+                    <input type="text" id="local-fato" placeholder="Endereço da propriedade rural">
+                </div>
+
+                <div class="form-group">
+                    <label>Nome da Propriedade *</label>
+                    <input type="text" id="nome-propriedade" placeholder="Nome da fazenda/propriedade">
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Propriedade *</label>
+                    <select id="tipo-propriedade">
+                        <option value="">Selecione...</option>
+                        <option value="Agricultura">Agricultura</option>
+                        <option value="Pecuária">Pecuária</option>
+                        <option value="Mista">Mista (Agricultura e Pecuária)</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Área Total (hectares)</label>
+                    <input type="text" id="area-total" placeholder="Ex: 100 hectares">
+                </div>
+
+                <div class="form-group">
+                    <label>Nome do Proprietário *</label>
+                    <input type="text" id="nome-proprietario" placeholder="Nome completo do proprietário">
+                </div>
+
+                <div class="form-group">
+                    <label>CPF/CNPJ do Proprietário *</label>
+                    <input type="text" id="documento-proprietario" placeholder="000.000.000-00 ou 00.000.000/0000-00">
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone para Contato *</label>
+                    <input type="text" id="telefone-contato" placeholder="(00) 00000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label>Bens Atingidos *</label>
+                    <textarea id="bens-atingidos" rows="3" placeholder="Descreva os bens atingidos (produção, insumos, cereais, defensivos, maquinários, etc.)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Valor Estimado do Prejuízo (R$)</label>
+                    <input type="text" id="valor-prejuizo" placeholder="Ex: 50000.00">
+                </div>
+
+                <div class="form-group">
+                    <label>Há Suspeitos?</label>
+                    <select id="suspeitos">
+                        <option value="">Selecione...</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Descrição dos Suspeitos</label>
+                    <textarea id="descricao-suspeitos" rows="3" placeholder="Descreva os suspeitos (se houver)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Relato Detalhado do Fato *</label>
+                    <textarea id="relato-fato" rows="8" placeholder="Descreva detalhadamente o ocorrido..."></textarea>
+                </div>
+            </div>
+            
+            <div class="flow-navigation">
+                <a href="index.html" class="btn btn-prev">Voltar</a>
+                <button class="btn btn-submit" onclick="enviarDenuncia()">Enviar Denúncia</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enviarDenuncia() {
+            const protocolo = 'DEN' + Date.now().toString().slice(-8);
+            
+            const dados = {
+                tipoCrime: document.getElementById('tipo-crime').value,
+                data: document.getElementById('data-fato').value,
+                hora: document.getElementById('hora-fato').value,
+                local: document.getElementById('local-fato').value,
+                propriedade: document.getElementById('nome-propriedade').value,
+                tipoPropriedade: document.getElementById('tipo-propriedade').value,
+                area: document.getElementById('area-total').value,
+                proprietario: document.getElementById('nome-proprietario').value,
+                documento: document.getElementById('documento-proprietario').value,
+                telefone: document.getElementById('telefone-contato').value,
+                bens: document.getElementById('bens-atingidos').value,
+                valor: document.getElementById('valor-prejuizo').value,
+                suspeitos: document.getElementById('suspeitos').value,
+                descricaoSuspeitos: document.getElementById('descricao-suspeitos').value,
+                relato: document.getElementById('relato-fato').value
+            };
+
+            if (!dados.tipoCrime || !dados.data || !dados.hora || !dados.local || !dados.propriedade || !dados.proprietario || !dados.documento || !dados.telefone || !dados.bens || !dados.relato) {
+                alert('Por favor, preencha todos os campos obrigatórios (*).');
+                return;
+            }
+
+            localStorage.setItem('denuncia_' + protocolo, JSON.stringify(dados));
+            localStorage.setItem('ultimo_protocolo', protocolo);
+            window.location.href = 'confirmacao.html';
+        }
+    </script>
+</body>
+</html>
